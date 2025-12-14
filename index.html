@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ashritaa M S - Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f5f5f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            background: white;
+            padding: 20px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 40px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5em;
+            font-weight: 700;
+            color: #00a8e8;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            font-size: 1.1em;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #00a8e8;
+        }
+
+        .hero-section {
+            max-width: 1200px;
+            margin: 120px auto 60px;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .hero-subtitle {
+            font-size: 1.3em;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .hero-description {
+            font-size: 1.1em;
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 40px;
+        }
+
+        .tags {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .tag {
+            color: #00a8e8;
+            font-weight: 600;
+            font-size: 1.1em;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.1em;
+            font-weight: 600;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: #00a8e8;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0091cc;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,168,232,0.3);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: #333;
+            border: 2px solid #ddd;
+        }
+
+        .btn-secondary:hover {
+            border-color: #00a8e8;
+            color: #00a8e8;
+        }
+
+        .profile-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .profile-image {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            margin: 0 auto 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4em;
+            font-weight: 700;
+        }
+
+        .profile-card h2 {
+            font-size: 1.8em;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .profile-role {
+            color: #666;
+            font-size: 1.1em;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .contact-info {
+            text-align: left;
+            margin-top: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 0;
+            color: #555;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .contact-item:hover {
+            color: #00a8e8;
+        }
+
+        .contact-icon {
+            font-size: 1.3em;
+            width: 24px;
+            text-align: center;
+        }
+
+        .about-section {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 40px;
+        }
+
+        .section-header {
+            font-size: 2.5em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .section-subheader {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 40px;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .content-card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .content-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 24px rgba(0,0,0,0.12);
+        }
+
+        .card-title {
+            font-size: 1.5em;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #1a1a1a;
+        }
+
+        .card-subtitle {
+            color: #00a8e8;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .card-date {
+            color: #999;
+            font-size: 0.95em;
+            margin-bottom: 15px;
+        }
+
+        .card-description {
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .badge {
+            display: inline-block;
+            background: #00a8e8;
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-top: 10px;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 30px;
+        }
+
+        .skill-tag {
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            color: #333;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+
+        .skill-tag:hover {
+            background: #00a8e8;
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .project-card {
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+            margin-bottom: 30px;
+        }
+
+        .project-title {
+            font-size: 1.8em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+        }
+
+        .project-description {
+            color: #555;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .project-features {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .project-features li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+            color: #555;
+            line-height: 1.6;
+        }
+
+        .project-features li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: #00a8e8;
+            font-weight: bold;
+            font-size: 1.2em;
+        }
+
+        @media (max-width: 968px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                gap: 20px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5em;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .hero-content h1 {
+                font-size: 2em;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="#" class="logo">Ashritaa M S</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Ashritaa M S</h1>
+            <p class="hero-subtitle">Data Science • Machine Learning • Software Development</p>
+            <p class="hero-description">
+                I design and build intelligent systems: data analysis pipelines, machine learning models, 
+                and software applications. I solve practical problems in healthcare automation, data 
+                processing, and AI-powered solutions. Passionate about creating impactful technology 
+                that makes a difference.
+            </p>
+
+            <div class="tags">
+                <span class="tag">Data Analysis</span>
+                <span class="tag">Machine Learning</span>
+                <span class="tag">AI Applications</span>
+            </div>
+
+            <div class="cta-buttons">
+                <a href="#projects" class="btn btn-primary">
+                    <span>🚀</span> Explore Projects
+                </a>
+                <a href="#contact" class="btn btn-secondary">
+                    <span>📄</span> Download Resume (PDF)
+                </a>
+            </div>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-image">AM</div>
+            <h2>Ashritaa M S</h2>
+            <p class="profile-role">Computer Science Student — Data Science, ML & Software Development</p>
+
+            <div class="contact-info" id="contact">
+                <a href="mailto:msashritaa@gmail.com" class="contact-item">
+                    <span class="contact-icon">✉️</span>
+                    <span>msashritaa@gmail.com</span>
+                </a>
+                <a href="tel:+919686058471" class="contact-item">
+                    <span class="contact-icon">📞</span>
+                    <span>+91 96860 54871</span>
+                </a>
+                <a href="https://linkedin.com/in/ashritaa-m-s-3b304a291" target="_blank" class="contact-item">
+                    <span class="contact-icon">💼</span>
+                    <span>linkedin.com/in/ashritaa-m-s</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="about-section" id="about">
+        <h2 class="section-header">About</h2>
+        <p class="section-subheader">Education, skills & achievements</p>
+
+        <div class="content-grid">
+            <div class="content-card">
+                <h3 class="card-title">Bachelor of Engineering</h3>
+                <p class="card-subtitle">JSS Academy of Technical Education, Bangalore</p>
+                <p class="card-date">August 2021 – August 2025</p>
+                <p class="card-description">Computer Science Engineering</p>
+                <span class="badge">CGPA: 8.39</span>
+            </div>
+
+            <div class="content-card">
+                <h3 class="card-title">Data Science Certification</h3>
+                <p class="card-subtitle">NPTEL</p>
+                <p class="card-description">
+                    Comprehensive certification focused on data science techniques, statistical analysis, 
+                    machine learning algorithms, and practical applications in engineering contexts.
+                </p>
+            </div>
+
+            <div class="content-card">
+                <h3 class="card-title">Codeathon - 5th Place</h3>
+                <p class="card-subtitle">College-level Competition</p>
+                <p class="card-description">
+                    Secured 5th place in competitive programming competition, demonstrating strong 
+                    problem-solving abilities and algorithmic thinking under time constraints.
+                </p>
+            </div>
+        </div>
+
+        <h3 class="section-header" style="margin-top: 60px;">Technical Skills</h3>
+        <div class="skills-grid">
+            <div class="skill-tag">Python</div>
+            <div class="skill-tag">SQL</div>
+            <div class="skill-tag">SQLite</div>
+            <div class="skill-tag">Pandas</div>
+            <div class="skill-tag">NumPy</div>
+            <div class="skill-tag">Matplotlib</div>
+            <div class="skill-tag">Machine Learning</div>
+            <div class="skill-tag">Data Analysis</div>
+        </div>
+    </section>
+
+    <section class="about-section" id="projects">
+        <h2 class="section-header">Projects</h2>
+        <p class="section-subheader">Featured work & implementations</p>
+
+        <div class="project-card">
+            <h3 class="project-title">Smart Health Assistant</h3>
+            <p class="project-description">
+                Developed an innovative Smart Health Assistant application integrated with an AI-powered 
+                chat assistant trained using the LLaMA-3.1-8B-Instant model. The system analyzes user-provided 
+                symptoms and health data to deliver preliminary medical insights and guidance. Implemented 
+                controlled domain-specific prompting and response filtering to ensure relevant and safe 
+                health information delivery.
+            </p>
+
+            <ul class="project-features">
+                <li>AI chat assistant trained on LLaMA-3.1-8B-Instant model for health-focused conversations</li>
+                <li>Symptom-based health analysis and preliminary recommendations using ML techniques</li>
+                <li>Domain restriction mechanisms to ensure safety and prevent non-health queries</li>
+                <li>Natural language processing for accurate symptom interpretation</li>
+                <li>User-friendly interface with efficient data processing capabilities</li>
+                <li>Controlled prompting system for reliable and relevant health guidance</li>
+            </ul>
+        </div>
+    </section>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add scroll effect to navbar
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.boxShadow = '0 4px 12px rgba(0,0,0,0.15)';
+            } else {
+                navbar.style.boxShadow = '0 2px 4px rgba(0,0,0,0.1)';
+            }
+        });
+    </script>
+</body>
+</html>
